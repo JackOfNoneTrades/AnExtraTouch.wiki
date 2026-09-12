@@ -77,7 +77,7 @@ Use fluid registry names such as `honey`, one per line. Global exclusions and fe
 | --- | --- | --- | --- |
 | `fluidInteractionBlacklist` | Empty list | List of text entries | Fluid registry names ignored by the shared splash, cascade and wetness handling. Feature-specific blacklists add to this list. Examples: `water`, `honey`, `poison`, `hell_blood`. Block registry names such as `minecraft:water` are also accepted. Does not filter coastal waves or wakes. |
 | `splashFluidBlacklist` | `honey` | List of text entries | Forge fluids this mod should ignore only for enhanced water splashes. This is additive with fluidInteractionBlacklist. Defaults include Biomes O' Plenty honey because it reads poorly as splash foam. |
-| `cascadeFluidBlacklist` | `honey` | List of text entries | Forge fluids this mod should ignore only for cascade foam, waterfall spray, and waterfall sounds. This is additive with fluidInteractionBlacklist. Defaults include Biomes O' Plenty honey because it reads poorly as waterfall foam. |
+| `cascadeFluidBlacklist` | `honey`, `oil` | List of text entries | Forge fluids this mod should ignore only for cascade foam, waterfall spray, and waterfall sounds. This is additive with fluidInteractionBlacklist. Defaults exclude Biomes O' Plenty honey and BuildCraft oil. |
 
 ## Rendering compatibility
 
