@@ -13,6 +13,7 @@ Entities, dropped items and arrows can splash when entering water, lava or suppo
 | Setting | Default | Range or format | Effect |
 | --- | --- | --- | --- |
 | `waterSplashEnabled` | `true` | `true` / `false` | Enable enhanced splashes when entities enter water, lava or other liquids. Swimming entities produce wakes instead. |
+| `waterSplashShaderWater` | `true` | `true` / `false` | Experimental: when Angelica has a shader pack active, use its water material rendering for existing water entry splash meshes. Regular rendering, lava and other fluids are unchanged. |
 | `waterSplashEntityBlacklist` | `EntityXPOrb` | List of text entries | Java simple class names excluded from entry splashes, for example `EntityXPOrb` or `EntityArrow`. This list does not disable wakes. |
 | `waterSplashFallbackColor` | `4159204` | `0` to `16777215` | RGB tint used when the water texture is grayscale, combined with biome water color and texture brightness. Default `4159204` is `0x3F76E4`. White (`16777215`, or `0xFFFFFF`) removes the blue fallback. Enter decimal integers in the config file. |
 
@@ -64,7 +65,8 @@ Boats, players, mobs and dropped items leave trails as they move across the wate
 | Setting | Default | Range or format | Effect |
 | --- | --- | --- | --- |
 | `waterWakesEnabled` | `true` | `true` / `false` | Enable surface trails behind moving entities, with additional outgoing ripples on each swimming stroke. |
-| `waterWakeAlpha` | `1.0` | `0.0` to `1.0` | Opacity for Wakes-style surface trails. |
+| `waterWakeShaderWater` | `true` | `true` / `false` | Experimental: when Angelica has a shader pack active, use its water material rendering for existing water wake meshes. Regular rendering, lava and other fluids are unchanged. |
+| `waterWakeAlpha` | `1.0` | `0.0` to `1.0` | Opacity for regular Wakes-style surface trails. With shader water rendering, scales ripple shading strength instead; the shader controls final opacity. Fully opaque highlights remain unaffected. |
 | `waterWakeDensity` | `1.0` | `0.0` to `8.0` | Strength multiplier for directional trails and swimming-stroke ripples. Higher values make disturbances stronger; `0` stops new wakes. |
 
 ## Fluid filters
@@ -81,4 +83,4 @@ Use fluid registry names such as `honey`, one per line. Global exclusions and fe
 
 ## Rendering compatibility
 
-The effects use particles and surface overlays. They work without a shader pack; Angelica shader-pack detection and compatibility adjustments are automatic. AET does not add a separate shader mode or deform the water surface through a shader. Cristaline Water and biome tint handling are automatic, with no separate config key.
+The effects use particles and surface overlays. They work without a shader pack; Angelica shader-pack detection and compatibility adjustments are automatic. When enabled, the experimental `waterSplashShaderWater` and `waterWakeShaderWater` options let Angelica apply its active shader water material to the existing entry splash and wake meshes. Shader wakes interpolate their lighting normals across the surface and between ticks. A continuous foam mask follows the steeper wave crests, with soft texture opacity that also works with flat-shaded particle colors in Complementary and Euphoria. The simulation resolution and swimming timing stay the same. Shader-rendered splashes retain the animated body and original texture detail as overlays, while the original white splash foam and rings stay outside the water material. Appearance and opacity depend on the shader pack. These options do not patch shader sources or add another simulation. Disable either option to keep that effect on regular rendering. Missing Angelica integration or water material mappings also fall back to regular rendering. Lava and other fluids retain regular rendering. Cristaline Water and biome tint handling are automatic, with no separate config key.

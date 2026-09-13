@@ -1,6 +1,6 @@
 # Configuration
 
-AET stores its settings in `config/anextratouch.cfg`. On the client, open **Mods > An Extra Touch > Config** to edit them. The category pages document all 174 settings, including defaults, units, accepted values and list formats.
+AET stores its settings in `config/anextratouch.cfg`. On the client, open **Mods > An Extra Touch > Config** to edit them. The category pages document all settings, including defaults, units, accepted values and list formats.
 
 ## Where to configure features
 
