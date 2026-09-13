@@ -10,6 +10,8 @@ Config category: `waves`.
 
 Waves need an eligible biome, a water surface and a nearby shoreline. `waveSearchDistance` limits how far a candidate searches for land, so increasing the maximum shore distance alone does not extend that search. Spawn amount is an average number of attempts per interval, not guaranteed waves. At the defaults, attempts accumulate at 0.7 per 20 ticks. Lower the amount or increase the interval for fewer waves.
 
+Shoreline candidates must belong to a solid 3×3 land footprint at water level or one block above it. Isolated pillars, 2×2 rocks, and narrow strips do not attract coastal waves. A passing wave continues past small posts toward its actual shore.
+
 With `waveShaderWater` enabled and an Angelica shader pack active, waves use breaking foam over the pack's existing water surface. Fresh foam accumulates where the crest compresses, flows backward, and breaks into thinner bubble walls and gaps as it dissipates. The detail moves and stretches with the foam. At shore, foam production stops and the remaining foam spreads and fades. Disabling the option or using an unsupported Angelica rendering integration preserves the original animated sprites.
 
 The foam simulation, density breakup, and texture are adapted from [Crest Ocean System](https://github.com/wave-harmonic/crest), under its MIT license. AET supplies the local coastal wave motion; no shader-pack patches are required.
