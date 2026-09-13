@@ -42,7 +42,7 @@ An empty blacklist allows all supported entries, while an empty whitelist allows
 | --- | --- |
 | footprints | [Footprints](Footprints) |
 | breath, wetness | [Entity effects](Entity-effects) |
-| armor, rain_splash, dynamic_surroundings | [Sounds](Sounds) |
+| armor, rain_splash, dynamic_surroundings, thunder | [Sounds](Sounds) |
 | water_splash, fluid_interactions | [Water effects](Water-effects) |
 | waves | [Coastal Waves](Coastal-Waves) |
 | camera | [Camera Overhaul](Camera-Overhaul) and [Shoulder Surfing additions](Shoulder-Surfing) |

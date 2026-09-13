@@ -4,6 +4,19 @@ Armor movement and equip sounds, plus wet footsteps in rain, are adapted from Dy
 
 [Configuration guide](Configuration) · [All categories](Home)
 
+## Thunder
+
+Config category: `thunder`. GUI: **Sounds → Thunder**.
+
+Replaces vanilla thunder with six recordings from modern Dynamic Surroundings. The sounds play at the original strike position and retain the original audible range. This works entirely on the client and does not require Dynamic Surroundings or a server installation.
+
+| Setting | Default | Range or format | Effect |
+| --- | --- | --- | --- |
+| `thunderSoundsEnabled` | `true` | `true` / `false` | Enable the replacement recordings. Disabling stops any replacement thunder still playing and restores normal thunder for subsequent strikes. |
+| `thunderSoundVolume` | `1.0` | `0.0` to `1.0` | Volume multiplier for replacement thunder, also scaled by Minecraft's Weather volume. Zero mutes thunder while the replacement is enabled. Changing volume does not change audible range. |
+
+Volume changes also affect replacement thunder already playing. The recordings play at their original pitch, with no additional propagation delay. Lightning visuals, gameplay effects, and AET's existing camera shakes continue as before. This option is independent of the animal ambience mute below.
+
 ## Armor
 
 Config category: `armor`.
