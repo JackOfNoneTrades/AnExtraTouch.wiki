@@ -10,9 +10,14 @@ Config category: `waves`.
 
 Waves need an eligible biome, a water surface and a nearby shoreline. `waveSearchDistance` limits how far a candidate searches for land, so increasing the maximum shore distance alone does not extend that search. Spawn amount is an average number of attempts per interval, not guaranteed waves. At the defaults, attempts accumulate at 0.7 per 20 ticks. Lower the amount or increase the interval for fewer waves.
 
+With `waveShaderWater` enabled and an Angelica shader pack active, waves use breaking foam over the pack's existing water surface. Fresh foam accumulates where the crest compresses, flows backward, and breaks into thinner bubble walls and gaps as it dissipates. The detail moves and stretches with the foam. At shore, foam production stops and the remaining foam spreads and fades. Disabling the option or using an unsupported Angelica rendering integration preserves the original animated sprites.
+
+The foam simulation, density breakup, and texture are adapted from [Crest Ocean System](https://github.com/wave-harmonic/crest), under its MIT license. AET supplies the local coastal wave motion; no shader-pack patches are required.
+
 | Setting | Default | Range or format | Effect |
 | --- | --- | --- | --- |
 | `wavesEnabled` | `true` | `true` / `false` | Enable ambient coastal waves on vanilla water surfaces. |
+| `waveShaderWater` | `true` | `true` / `false` | Use procedural coastal breaking foam over Angelica shader water. Falls back to the original animated sprites when disabled or the Angelica rendering integration is unavailable. |
 | `waveSearchDistance` | `14` | `1` to `64` | Maximum block distance to search for a shoreline from a candidate water block. |
 | `waveSpawnDistance` | `64.0` | `8.0` to `256.0` | Maximum horizontal distance from the player where waves can spawn. |
 | `waveSpawnAmount` | `0.7` | `0.0` to `16.0` | Average number of waves to try spawning per spawn tick. Fractional values are accumulated over time. |
@@ -20,7 +25,7 @@ Waves need an eligible biome, a water surface and a nearby shoreline. `waveSearc
 | `waveSpawnDistanceFromShoreMin` | `4.0` | `0.0` to `256.0` | Minimum water-block distance from shore for new waves. |
 | `waveSpawnDistanceFromShoreMax` | `48.0` | `0.0` to `512.0` | Maximum water-block distance from shore for new waves. |
 | `waveSpawningFOVLimit` | `140.0` | `0.0` to `360.0` | Maximum angle around the player's view direction where waves can spawn. 360 allows waves all around the player. |
-| `waveScale` | `1.0` | `0.1` to `8.0` | Visual size multiplier for wave sprites. |
+| `waveScale` | `1.0` | `0.1` to `8.0` | Visual size multiplier for wave crests. |
 
 ## Breaking sounds
 
