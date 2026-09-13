@@ -42,3 +42,17 @@ These settings control footstep and landing accents while exposed to rain. Water
 | `rainSplashVolume` | `0.15` | `0.0` to `1.0` | Base volume for rain splash sounds. Actual volume is scaled by rain intensity. |
 | `rainSplashEntityClassList` | Empty list | List of text entries | List of mobs which either play rain splash sounds, or don't, depending on rainSplashEntityClassListIsBlacklist. |
 | `rainSplashEntityClassListIsBlacklist` | `true` | `true` / `false` | Whether rainSplashEntityClassList is a blacklist (or a whitelist). |
+
+## Dynamic Surroundings
+
+Config category: `dynamic_surroundings`. GUI: **Sounds → Dynamic Surroundings**.
+
+| Setting | Default | Range or format | Effect |
+| --- | --- | --- | --- |
+| `muteDynamicSurroundingsAnimalSounds` | `false` | `true` / `false` | Mute Dynamic Surroundings animal and insect ambience, creature growls, and forest, jungle, and plains background recordings. |
+
+Enable this to remove ambient wildlife that has no visible entity producing it, including birds, owls, insects, frogs, wolves, coyotes, bison, crocodiles, snakes, elephants, primates, and whales. It also covers DS bee and insect sounds attached to blocks, cat-like hisses, and ambient monster growls. These are DS sound events; actual Minecraft mobs keep their sounds.
+
+The forest, jungle, and plains recordings are muted in full as a precaution against embedded animal calls, so their other background audio is also removed. Weather, wind, beach and river water, underwater ambience, footsteps, armor, and player sounds remain available.
+
+Saving the option applies it immediately and stops matching sounds already playing. Turning it off allows DS to play those sounds normally again. Dynamic Surroundings is optional; this setting has no effect when its sounds are absent.
