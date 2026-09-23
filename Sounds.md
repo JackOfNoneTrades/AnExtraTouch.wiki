@@ -1,6 +1,8 @@
 # Sounds
 
-Armor movement and equip sounds, plus wet footsteps in rain, are adapted from Dynamic Surroundings. They work with AET on the client. Installing AET on the server improves step timing for other entities; the client still controls the audible effects.
+AET provides armor equip and unequip sounds, item sounds, enhanced thunder, and optional Dynamic Surroundings animal ambience muting. These sound features work on the client without AET on the server.
+
+Starting with AET 0.0.13, armor movement sounds and wet footsteps in rain have moved to Past Footsteps, together with footprints. See [Moving to Past Footsteps](Footprints) for setup and migration details.
 
 [Configuration guide](Configuration) · [All categories](Home)
 
@@ -75,16 +77,21 @@ Use exact registry IDs, including their letter case. Category names are case ins
 
 Config category: `armor`.
 
-Vanilla leather maps to `light`, chain to `medium`, iron and gold to `heavy`, and diamond to `crystal`. Item overrides take priority, with the fallback category covering unknown armor. In `priority` mode the order is heavy, crystal, medium, then light/elytra. `mixed` can play different chest and leg categories together. The `elytra` sound uses Et Futurum Requiem's Asset Director.
+These settings control armor equip and unequip sounds. Armor movement sounds are configured in Past Footsteps.
+
+Vanilla leather maps to `light`, chain to `medium`, iron and gold to `heavy`, and diamond to `crystal`. Item overrides take priority, with the fallback category covering unknown armor. If several armor slots change in one tick, one sound is selected from the changed items in priority order: heavy, crystal, medium, then light/elytra. The `elytra` sound uses Et Futurum Requiem's Asset Director.
+
+First encountering an entity establishes its equipment state silently. Changes to durability, charge, modes, or other NBT do not retrigger equip sounds. Items with metadata subtypes are distinguished by their metadata.
 
 | Setting | Default | Range or format | Effect |
 | --- | --- | --- | --- |
-| `armorSoundsEnabled` | `true` | `true` / `false` | Enable armor accent sounds on footsteps. |
-| `armorSoundMode` | `priority` | `priority`, `mixed` | How to handle mixed armor. "priority" picks the highest-priority category between chest and legs. "mixed" plays both chest and legs sounds if different. |
-| `armorSoundVolume` | `0.3` | `0.0` to `1.0` | Base volume for armor accent sounds. |
-| `armorDefaultCategory` | `heavy` | `light`, `medium`, `heavy`, `crystal`, `elytra` | Default armor sound category for unknown/modded armor items. Valid: light, medium, heavy, crystal, elytra. |
-| `armorCategoryOverrides` | `etfuturum:elytra;elytra` | List of text entries | Per-item armor category overrides. Format: "registry_name;category". e.g. "minecraft:iron_chestplate;crystal". Valid categories: light, medium, heavy, crystal, elytra. The "elytra" category routes to the vanilla MC 1.20+ equip_elytra sound provided by Et Futurum Requiem's Asset Director. |
-| `armorSoundEntityWhitelist` | [Default list](#default-armorsoundentitywhitelist) | List of text entries | Entity classes that play armor sounds. Only entities in this list will have armor accent sounds. |
+| `armorSoundsEnabled` | `true` | `true` / `false` | Enable armor equip and unequip sounds. |
+| `armorSoundVolume` | `0.3` | `0.0` to `1.0` | Volume for armor equip and unequip sounds. |
+| `armorDefaultCategory` | `heavy` | `light`, `medium`, `heavy`, `crystal`, `elytra` | Default equip sound category for unknown or modded armor items. |
+| `armorCategoryOverrides` | `etfuturum:elytra;elytra` | List of text entries | Per-item equip sound category overrides. Format: `registry_name;category`, for example `minecraft:iron_chestplate;crystal`. The `elytra` category uses the equip sound provided by Et Futurum Requiem's Asset Director. |
+| `armorSoundEntityWhitelist` | [Default list](#default-armorsoundentitywhitelist) | List of text entries | Entity classes that play armor equip and unequip sounds. An empty list disables these sounds for all entities. |
+
+The former `armorSoundMode` setting was removed with the walking engine. Configure mixed armor movement sounds in Past Footsteps.
 
 ### Default armorSoundEntityWhitelist
 
@@ -99,16 +106,9 @@ S:armorSoundEntityWhitelist <
 
 ## Rain footsteps
 
-Config category: `rain_splash`.
+Rain footstep and landing accents are now provided by Past Footsteps. Configure their enable toggle, volume, and entity filters in its Rain footsteps menu. The former AET `rain_splash` category no longer controls these sounds; see [Moving to Past Footsteps](Footprints).
 
-These settings control footstep and landing accents while exposed to rain. Waterfall audio is configured under [Water effects](Water-effects), and breaking waves under [Coastal Waves](Coastal-Waves). An empty rain-entity blacklist allows all supported living entities.
-
-| Setting | Default | Range or format | Effect |
-| --- | --- | --- | --- |
-| `rainSplashEnabled` | `true` | `true` / `false` | Enable rain splash accent sounds on footsteps when walking in rain. |
-| `rainSplashVolume` | `0.15` | `0.0` to `1.0` | Base volume for rain splash sounds. Actual volume is scaled by rain intensity. |
-| `rainSplashEntityClassList` | Empty list | List of text entries | List of mobs which either play rain splash sounds, or don't, depending on rainSplashEntityClassListIsBlacklist. |
-| `rainSplashEntityClassListIsBlacklist` | `true` | `true` / `false` | Whether rainSplashEntityClassList is a blacklist (or a whitelist). |
+AET still provides rain ripples, water-entry splashes, and waterfall effects under [Water effects](Water-effects), wetness drips under [Entity effects](Entity-effects), and breaking waves under [Coastal Waves](Coastal-Waves).
 
 ## Dynamic Surroundings
 

@@ -1,6 +1,6 @@
 * [Home](Home)
 * [Configuration](Configuration)
-* [Footprints](Footprints)
+* [Moving to Past Footsteps](Footprints)
 * [Entity effects](Entity-effects)
 * [Sounds](Sounds)
 * [Water effects](Water-effects)
